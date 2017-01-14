@@ -7,6 +7,11 @@ servers:
 - Hub2
 - Hub3
 
+# Specify the required client version for each Hub, leave as an empty array [] to use BungeeCords' defaults.
+# The values are parsed as Integers and can be obtained from http://wiki.vg/Protocol_version_numbers
+required-client-versions:
+  Hub1: []
+
 # Specify the duration (in seconds) between server pings.
 # This is used in selecting servers for the "lowest", "firstavailable", "random" and "sequential" modes.
 # 3 seconds is the default. If you have more than 10-12 hubs this number may need increasing.
@@ -33,8 +38,8 @@ connection-handler: reconnect
 # - bungee: Uses the BungeeCord ping handler. Recommended but doesn't work in some situations.
 # - fallback: Uses zh32's server list ping library which may work better in some cases.
 #
-# The recommended default is "bungee".
-ping-strategy: bungee
+# The recommended default is "fallback".
+ping-strategy: fallback
 
 # Whether or not kicks will take you back to the hub.
 # This applies only when the server is not listed in this file as a hub server.
@@ -42,10 +47,16 @@ ping-strategy: bungee
 # The default is enabled, without any regex matches, effectively disabling the function.
 kicks-lead-to-hub:
    enabled: true
+   mode: "reasons"
    reasons: []
+   servers: []
    message: "&cThe server you were on is now down, you have been connected to the hub."
    # You can use any HubMagic selector here, but "random" and "sequential" is recommended.
    selector: sequential
+   # Whether or not to invert the matched checks (allowing the matches to act as a blacklist). For instance, if a
+   # player's kick reason or server matches the list, they WILL NOT be reconnected to the hub and will be kicked instead.
+   # Conversely, this setting is on and no reasons or servers are fined, anyone on those servers will be moved to the hub.
+   blacklist: false
 
 # Options for the hub command.
 hub-command:
@@ -76,6 +87,10 @@ hub-command:
 ## servers
 
 All your hub servers go here. At least two should be present in order to use balancing; if only one is specified, no balancing will be performed.
+
+## required-client-versions
+
+This specifies protocol versions accepted per-hub, allowing HubMagic to be used to balance servers based on client versions. If the client's protocol version does not match for that server, HubMagic will skip that server.
 
 ## ping-duration
 
