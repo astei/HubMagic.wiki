@@ -21,3 +21,7 @@ Yes, as of version 0.2.1. In this case, only the `/hub` and move-on-kick functio
 HubMagic will reload its configuration and reconfigure the reconnect handler (if one is enabled) and the servers to balance over. Note that if you have disabled the reconnect handler when it was enabled, it is not disabled.
 
 All other settings are not changed and you will need to restart your proxy for these settings to apply.
+
+# What are the permissions for this plugin? I have PEX/GroupManager/other permissions plugin and /hub doesn't work!
+
+The plugin has only one permission (hubmagic.hub). If you don't want to use it, and instead allow everyone to use the command, go to the config and set requires-permission to false. If you want to use the permission, you need to add it _in the BungeeCord permissions, not in your permissions plugin_, since this is a proxy plugin.
