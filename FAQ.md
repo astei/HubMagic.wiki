@@ -24,4 +24,4 @@ All other settings are not changed and you will need to restart your proxy for t
 
 # What are the permissions for this plugin? I have PEX/GroupManager/other permissions plugin and /hub doesn't work!
 
-The plugin has only one permission (hubmagic.hub). If you don't want to use it, and instead allow everyone to use the command, go to the config and set requires-permission to false. If you want to use the permission, you need to add it _in the BungeeCord permissions, not in your permissions plugin_, since this is a proxy plugin.
+The plugin has only one permission (hubmagic.hub). If you don't want to use it, and instead allow everyone to use the command, go to the config and set `requires-permission` to `false`. If you want to use the permission, you need to add it _in the BungeeCord permissions, not in your permissions plugin_, since this is a proxy plugin.
